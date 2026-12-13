@@ -1,41 +1,37 @@
-// Typing animation for rules on hover
-document.querySelectorAll('.rule').forEach(rule => {
-    const content = rule.querySelector('.rule-content');
-    const originalText = content.getAttribute('data-text');
-    let timeoutId = null;
-    let isAnimating = false;
+// Replay the static screen: type each command, then reveal its output.
+(function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const lines = [...document.querySelectorAll('#screen > *')];
+    lines.forEach(l => l.classList.add('hidden'));
 
-    rule.addEventListener('mouseenter', () => {
-        if (isAnimating) return;
-        isAnimating = true;
-        
-        content.classList.add('typing');
-        content.textContent = '';
-        
-        let i = 0;
-        const typeChar = () => {
-            if (i < originalText.length) {
-                content.textContent += originalText.charAt(i);
-                i++;
-                timeoutId = setTimeout(typeChar, 25);
-            } else {
-                // Keep cursor blinking for a moment after finishing
-                timeoutId = setTimeout(() => {
-                    content.classList.remove('typing');
-                    isAnimating = false;
-                }, 400);
-            }
-        };
-        
-        typeChar();
-    });
+    const wait = ms => new Promise(r => setTimeout(r, ms));
 
-    rule.addEventListener('mouseleave', () => {
-        if (timeoutId) {
-            clearTimeout(timeoutId);
+    async function typeCmd(el) {
+        const cmd = el.querySelector('.cmd');
+        const full = cmd.textContent;
+        cmd.textContent = '';
+        el.classList.remove('hidden');
+        const cur = document.createElement('span');
+        cur.className = 'cursor';
+        el.appendChild(cur);
+        await wait(350);
+        for (const ch of full) {
+            cmd.textContent += ch;
+            await wait(45 + Math.random() * 50);
         }
-        content.textContent = originalText;
-        content.classList.remove('typing');
-        isAnimating = false;
-    });
-});
+        await wait(250);
+        cur.remove();
+    }
+
+    (async () => {
+        await wait(300);
+        for (const el of lines) {
+            if (el.querySelector('.cmd')) {
+                await typeCmd(el);
+            } else {
+                el.classList.remove('hidden');
+                await wait(el.classList.contains('gap') ? 0 : 90);
+            }
+        }
+    })();
+})();

@@ -1,13 +1,13 @@
 # mrrua.com
 
-A simple, modern dark-mode single-page website featuring personal rules and links.
+A single-page personal site styled as a terminal window: it types out `cat rules.txt` and `ls links/`.
 
 ## Features
 
-- **Dark Mode Design**: Clean dark theme with modern aesthetics
-- **Simple Layout**: Single page with rules and links
-- **Responsive**: Works beautifully on all devices
-- **Modern Typography**: Inter font family for clean readability
+- **Terminal look**: dark window, JetBrains Mono, faint scanlines
+- **Typed replay**: commands type out on load, output prints line by line
+- **Accessible**: full content is static HTML; motion is skipped with `prefers-reduced-motion`
+- **Responsive**: scales down for phones
 
 ## Getting Started
 
@@ -29,7 +29,7 @@ Then navigate to `http://localhost:8000` in your browser.
 ## Customization
 
 - **Links**: Update the href attributes in `index.html` for GitHub, LinkedIn, Resume, and Email
-- **Rules**: Modify the rules list in `index.html` as needed
+- **Rules**: Edit the `.rule` lines in `index.html` (the typing replay picks up whatever is there)
 - **Colors**: Edit the CSS variables in `styles.css` under `:root`
 
 ## Browser Support
